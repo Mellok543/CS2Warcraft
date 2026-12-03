@@ -485,11 +485,11 @@ public sealed class WarcraftRtvPlugin : BasePlugin
     {
         secondsLeft = 0;
 
-        var timeLimit = ConVar.Find("mp_timelimit");
+        var timeLimit = ConVar<float>.Find("mp_timelimit");
         if (timeLimit is null)
             return false;
 
-        var minutes = timeLimit.GetPrimitiveValue<float>();
+        var minutes = timeLimit.Value;
         if (minutes <= 0)
             return false;
 
